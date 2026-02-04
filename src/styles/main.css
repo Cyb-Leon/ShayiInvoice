@@ -404,7 +404,7 @@ body {
   padding: calc(80px + var(--space-2xl)) var(--space-2xl) var(--space-2xl);
   max-width: 1400px;
   margin: 0 auto;
-  transition: opacity var(--transition-base);
+  /* transition: opacity var(--transition-base); */
   position: relative;
   z-index: 10;
 }
