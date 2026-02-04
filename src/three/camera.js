@@ -1,6 +1,7 @@
 /**
  * Camera Module
  * Creates and manages the perspective camera
+ * Aurora Theme
  */
 import * as THREE from 'three';
 
@@ -11,13 +12,14 @@ import * as THREE from 'three';
  */
 export function createCamera(aspect) {
   const camera = new THREE.PerspectiveCamera(
-    60,           // Field of view
+    50,           // Narrower FOV for less distortion
     aspect,       // Aspect ratio
     0.1,          // Near clipping plane
-    1000          // Far clipping plane
+    500           // Far clipping plane
   );
   
-  camera.position.set(0, 0, 30);
+  // Position camera for optimal view of gradient mesh
+  camera.position.set(0, 5, 50);
   
   return camera;
 }

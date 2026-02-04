@@ -1,10 +1,10 @@
 /**
  * Animations Module
  * Main animation loop and coordination
+ * Aurora Gradient Theme
  */
 import { animateLights } from './lights.js';
-import { animateParticles } from './objects/particles.js';
-import { animateShapes, animateWireframes } from './objects/shapes.js';
+import { animateGradientMesh, animateGradientOrbs } from './objects/gradientMesh.js';
 import { render } from './renderer.js';
 
 /**
@@ -39,16 +39,12 @@ export function startAnimationLoop(context) {
       animateLights(context.lights, time);
     }
     
-    if (context.particles) {
-      animateParticles(context.particles, time);
+    if (context.gradientMesh) {
+      animateGradientMesh(context.gradientMesh, time);
     }
     
-    if (context.shapes) {
-      animateShapes(context.shapes, time);
-    }
-    
-    if (context.wireframes) {
-      animateWireframes(context.wireframes, time);
+    if (context.gradientOrbs) {
+      animateGradientOrbs(context.gradientOrbs, time);
     }
     
     // Execute registered callbacks
@@ -90,19 +86,19 @@ export function onFrame(callback) {
 }
 
 /**
- * Mouse parallax effect for camera
+ * Mouse parallax effect for camera - very subtle
  * @param {THREE.Camera} camera - The camera to move
  * @param {Object} mousePosition - { x, y } normalized mouse position
- * @param {number} intensity - Effect intensity (default 0.5)
+ * @param {number} intensity - Effect intensity (default 0.15)
  */
-export function applyMouseParallax(camera, mousePosition, intensity = 0.5) {
-  const targetX = mousePosition.x * intensity * 5;
-  const targetY = mousePosition.y * intensity * 3;
+export function applyMouseParallax(camera, mousePosition, intensity = 0.15) {
+  const targetX = mousePosition.x * intensity * 3;
+  const targetY = mousePosition.y * intensity * 2 + 5; // Keep base Y offset
   
-  camera.position.x += (targetX - camera.position.x) * 0.05;
-  camera.position.y += (targetY - camera.position.y) * 0.05;
+  camera.position.x += (targetX - camera.position.x) * 0.02;
+  camera.position.y += (targetY - camera.position.y) * 0.02;
   
-  camera.lookAt(0, 0, 0);
+  camera.lookAt(0, 0, -20);
 }
 
 /**

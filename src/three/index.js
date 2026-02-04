@@ -1,13 +1,13 @@
 /**
  * Three.js Module Index
  * Main entry point for the Three.js visualization
+ * Aurora Gradient Theme - Modern SaaS-inspired design
  */
 import { createScene, updateSceneTheme } from './scene.js';
 import { createCamera, updateCameraAspect } from './camera.js';
 import { createRenderer, updateRendererSize } from './renderer.js';
 import { createLights, updateLightsTheme } from './lights.js';
-import { createParticleSystem, createConnectionLines } from './objects/particles.js';
-import { createFloatingShapes, createWireframeShapes } from './objects/shapes.js';
+import { createGradientMesh, createGradientOrbs, updateGradientTheme } from './objects/gradientMesh.js';
 import { startAnimationLoop, stopAnimationLoop, onFrame, applyMouseParallax } from './animations.js';
 
 /**
@@ -32,18 +32,13 @@ export function initThreeJS(container) {
   const renderer = createRenderer(container);
   const lights = createLights(scene);
   
-  // Create visual elements
-  const particles = createParticleSystem(2000);
-  scene.add(particles);
+  // Create gradient mesh background (Aurora effect)
+  const gradientMesh = createGradientMesh();
+  scene.add(gradientMesh);
   
-  const connectionLines = createConnectionLines(particles);
-  scene.add(connectionLines);
-  
-  const shapes = createFloatingShapes();
-  scene.add(shapes);
-  
-  const wireframes = createWireframeShapes();
-  scene.add(wireframes);
+  // Create subtle floating orbs for depth
+  const gradientOrbs = createGradientOrbs();
+  scene.add(gradientOrbs);
   
   // Store context
   context = {
@@ -51,18 +46,16 @@ export function initThreeJS(container) {
     camera,
     renderer,
     lights,
-    particles,
-    connectionLines,
-    shapes,
-    wireframes,
+    gradientMesh,
+    gradientOrbs,
   };
   
   // Set up event listeners
   setupEventListeners();
   
-  // Register mouse parallax effect
+  // Register mouse parallax effect (subtle)
   onFrame(() => {
-    applyMouseParallax(camera, mousePosition, 0.3);
+    applyMouseParallax(camera, mousePosition, 0.15);
   });
   
   // Start animation loop
@@ -129,6 +122,7 @@ export function updateTheme(theme) {
   
   updateSceneTheme(context.scene, theme);
   updateLightsTheme(context.lights, theme);
+  updateGradientTheme(context.gradientMesh, theme);
 }
 
 /**

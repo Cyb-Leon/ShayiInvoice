@@ -1,6 +1,7 @@
 /**
  * Scene Module
  * Creates and manages the Three.js scene
+ * Aurora Theme
  */
 import * as THREE from 'three';
 
@@ -11,8 +12,8 @@ import * as THREE from 'three';
 export function createScene() {
   const scene = new THREE.Scene();
   
-  // Add fog for depth effect
-  scene.fog = new THREE.FogExp2(0x0a0a0f, 0.035);
+  // Add subtle fog for depth - deep navy for aurora theme
+  scene.fog = new THREE.FogExp2(0x0f172a, 0.008);
   
   return scene;
 }
@@ -24,9 +25,9 @@ export function createScene() {
  */
 export function updateSceneTheme(scene, theme) {
   if (theme === 'light') {
-    scene.fog = new THREE.FogExp2(0xf8fafc, 0.02);
+    scene.fog = new THREE.FogExp2(0xf0f9ff, 0.006);
   } else {
-    scene.fog = new THREE.FogExp2(0x0a0a0f, 0.035);
+    scene.fog = new THREE.FogExp2(0x0f172a, 0.008);
   }
 }
 

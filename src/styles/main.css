@@ -4,35 +4,36 @@
    ============================================ */
 
 /* CSS Custom Properties (Design Tokens) */
+/* Aurora Theme - Modern Indigo/Cyan Design */
 :root {
   /* Color Palette - Dark Theme (Default) */
-  --color-bg-primary: #0a0a0f;
-  --color-bg-secondary: #12121a;
-  --color-bg-tertiary: #1a1a25;
+  --color-bg-primary: #0f172a;
+  --color-bg-secondary: #1e293b;
+  --color-bg-tertiary: #334155;
   
-  /* Accent Colors - South African Inspired */
-  --color-accent-primary: #00d4aa;
-  --color-accent-secondary: #7c3aed;
-  --color-accent-tertiary: #f59e0b;
-  --color-accent-gradient: linear-gradient(135deg, #00d4aa 0%, #7c3aed 100%);
+  /* Accent Colors - Aurora Gradient Palette */
+  --color-accent-primary: #06b6d4;
+  --color-accent-secondary: #6366f1;
+  --color-accent-tertiary: #8b5cf6;
+  --color-accent-gradient: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #8b5cf6 100%);
   
   /* Text Colors */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: rgba(255, 255, 255, 0.7);
-  --color-text-tertiary: rgba(255, 255, 255, 0.5);
-  --color-text-muted: rgba(255, 255, 255, 0.3);
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: rgba(241, 245, 249, 0.75);
+  --color-text-tertiary: rgba(241, 245, 249, 0.55);
+  --color-text-muted: rgba(241, 245, 249, 0.35);
   
   /* Status Colors */
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
+  --color-success: #22c55e;
+  --color-warning: #eab308;
   --color-error: #ef4444;
-  --color-info: #3b82f6;
+  --color-info: #0ea5e9;
   
-  /* Glass Effect */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  --glass-blur: blur(20px);
+  /* Glass Effect - More Solid Frosted Glass */
+  --glass-bg: rgba(30, 41, 59, 0.92);
+  --glass-border: rgba(148, 163, 184, 0.2);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(148, 163, 184, 0.15);
+  --glass-blur: blur(12px);
   
   /* Spacing */
   --space-xs: 0.25rem;
@@ -81,16 +82,16 @@
 
 /* Light Theme Override */
 [data-theme="light"] {
-  --color-bg-primary: #f8fafc;
+  --color-bg-primary: #f0f9ff;
   --color-bg-secondary: #ffffff;
-  --color-bg-tertiary: #f1f5f9;
+  --color-bg-tertiary: #e0f2fe;
   --color-text-primary: #0f172a;
-  --color-text-secondary: rgba(15, 23, 42, 0.7);
-  --color-text-tertiary: rgba(15, 23, 42, 0.5);
-  --color-text-muted: rgba(15, 23, 42, 0.3);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(0, 0, 0, 0.1);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --color-text-secondary: rgba(15, 23, 42, 0.75);
+  --color-text-tertiary: rgba(15, 23, 42, 0.55);
+  --color-text-muted: rgba(15, 23, 42, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(99, 102, 241, 0.2);
+  --glass-shadow: 0 8px 32px rgba(99, 102, 241, 0.1), 0 0 0 1px rgba(99, 102, 241, 0.15);
 }
 
 /* ============================================
@@ -117,25 +118,26 @@ body {
   min-height: 100vh;
 }
 
-/* Three.js Canvas Container */
+/* Three.js Canvas Container - Behind everything */
 #canvas-container {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
+  opacity: 0.6;
 }
 
 #canvas-container canvas {
   display: block;
 }
 
-/* App Container */
+/* App Container - Above canvas */
 #app {
   position: relative;
-  z-index: var(--z-base);
+  z-index: 1;
   min-height: 100vh;
 }
 
@@ -179,14 +181,14 @@ body {
 }
 
 .loader-ring:nth-child(1) {
-  border-top-color: var(--color-accent-primary);
+  border-top-color: #06b6d4;
   animation-delay: 0s;
 }
 
 .loader-ring:nth-child(2) {
   width: 80%;
   height: 80%;
-  border-right-color: var(--color-accent-secondary);
+  border-right-color: #6366f1;
   animation-delay: 0.15s;
   animation-direction: reverse;
 }
@@ -194,7 +196,7 @@ body {
 .loader-ring:nth-child(3) {
   width: 60%;
   height: 60%;
-  border-bottom-color: var(--color-accent-tertiary);
+  border-bottom-color: #8b5cf6;
   animation-delay: 0.3s;
 }
 
@@ -297,7 +299,7 @@ body {
 
 .nav-link.active {
   color: var(--color-accent-primary);
-  background: rgba(0, 212, 170, 0.1);
+  background: rgba(6, 182, 212, 0.15);
 }
 
 .nav-actions {
@@ -392,7 +394,7 @@ body {
 
 .company-option.selected {
   color: var(--color-accent-primary);
-  background: rgba(0, 212, 170, 0.1);
+  background: rgba(6, 182, 212, 0.15);
 }
 
 /* ============================================
@@ -403,6 +405,8 @@ body {
   max-width: 1400px;
   margin: 0 auto;
   transition: opacity var(--transition-base);
+  position: relative;
+  z-index: 10;
 }
 
 .main-content.hidden {
@@ -484,7 +488,7 @@ body {
 
 .primary-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 40px rgba(0, 212, 170, 0.3);
+  box-shadow: 0 10px 40px rgba(99, 102, 241, 0.35);
 }
 
 .primary-btn svg {
@@ -530,10 +534,10 @@ body {
   height: 28px;
 }
 
-.stat-icon.revenue { color: var(--color-success); background: rgba(16, 185, 129, 0.15); }
-.stat-icon.outstanding { color: var(--color-warning); background: rgba(245, 158, 11, 0.15); }
-.stat-icon.invoices { color: var(--color-info); background: rgba(59, 130, 246, 0.15); }
-.stat-icon.clients { color: var(--color-accent-secondary); background: rgba(124, 58, 237, 0.15); }
+.stat-icon.revenue { color: var(--color-success); background: rgba(34, 197, 94, 0.15); }
+.stat-icon.outstanding { color: var(--color-warning); background: rgba(234, 179, 8, 0.15); }
+.stat-icon.invoices { color: var(--color-info); background: rgba(14, 165, 233, 0.15); }
+.stat-icon.clients { color: var(--color-accent-secondary); background: rgba(99, 102, 241, 0.15); }
 
 .stat-info {
   display: flex;
@@ -646,11 +650,11 @@ body {
   border-radius: var(--radius-full);
 }
 
-.badge-success { background: rgba(16, 185, 129, 0.15); color: var(--color-success); }
-.badge-warning { background: rgba(245, 158, 11, 0.15); color: var(--color-warning); }
+.badge-success { background: rgba(34, 197, 94, 0.15); color: var(--color-success); }
+.badge-warning { background: rgba(234, 179, 8, 0.15); color: var(--color-warning); }
 .badge-error { background: rgba(239, 68, 68, 0.15); color: var(--color-error); }
-.badge-info { background: rgba(59, 130, 246, 0.15); color: var(--color-info); }
-.badge-default { background: rgba(255, 255, 255, 0.1); color: var(--color-text-secondary); }
+.badge-info { background: rgba(14, 165, 233, 0.15); color: var(--color-info); }
+.badge-default { background: rgba(148, 163, 184, 0.15); color: var(--color-text-secondary); }
 
 /* ============================================
    Forms & Inputs
@@ -674,7 +678,7 @@ body {
 .glass-textarea:focus {
   outline: none;
   border-color: var(--color-accent-primary);
-  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.1);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
 }
 
 .glass-input::placeholder {
